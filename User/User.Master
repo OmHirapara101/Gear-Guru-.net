@@ -1,0 +1,65 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="User.Master.cs" Inherits="User_UserMaster" %>
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><asp:ContentPlaceHolder ID="TitleContent" runat="server">GearGuru</asp:ContentPlaceHolder></title>
+    <link rel="stylesheet" href="~/Content/gearguru.css" runat="server" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="gg-shell">
+            <div class="gg-sidebar">
+                <div class="brand">
+                    <span class="logo-dot">GG</span>
+                    <div class="brand-text">
+                        <div class="brand-name">GearGuru</div>
+                        <div class="brand-role role-user">User</div>
+                    </div>
+                </div>
+                <div class="gg-nav">
+                    <div class="nav-section-label">Navigation</div>
+                    <ul>
+                        <li><a class="sidebar-item" runat="server" id="navDashboard" href="~/User/Dashboard.aspx"><span class="nav-icon">&#8862;</span>Dashboard</a></li>
+                        <li><a class="sidebar-item" runat="server" id="navMyRequests" href="~/User/MyRequests.aspx"><span class="nav-icon">&#128203;</span>My Requests</a></li>
+                        <li><a class="sidebar-item" runat="server" id="navProfile" href="~/User/Profile.aspx"><span class="nav-icon">&#128100;</span>My Profile</a></li>
+                    </ul>
+                </div>
+                <div class="sidebar-bottom">
+                    <a class="logout-link" href="~/Account/Logout.aspx" runat="server"><span class="nav-icon">&#8594;</span>Logout</a>
+                </div>
+            </div>
+
+            <div class="gg-main">
+                <div class="gg-topnav">
+                    <div class="breadcrumb">
+                        <a href="~/User/Dashboard.aspx" runat="server" id="lnkHome">Home</a>
+                        <span class="crumb-sep" id="crumbSep" runat="server">/</span>
+                        <span class="crumb-current"><asp:Literal ID="litPageTitle" runat="server" /></span>
+                    </div>
+                    <div class="search-box">
+                        <span class="search-icon">&#128269;</span>
+                        <div class="search-fake">Search equipment or my requests...</div>
+                    </div>
+                    <button type="button" class="icon-btn" title="Notifications">
+                        &#128276;
+                        <span class="notif-badge" id="notifBadge" runat="server" visible="false"><asp:Literal ID="litNotifBadgeText" runat="server" /></span>
+                    </button>
+                    <div class="profile-chip">
+                        <div class="profile-avatar"><asp:Literal ID="litInitials" runat="server" /></div>
+                        <div class="profile-info">
+                            <div class="profile-name"><asp:Literal ID="litUserName" runat="server" /></div>
+                            <span class="profile-role-pill role-user">User</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gg-content">
+                    <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+</html>

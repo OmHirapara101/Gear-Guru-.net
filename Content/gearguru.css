@@ -1,0 +1,320 @@
+/* ============================================================================
+   GearGuru - Site-wide stylesheet
+   Palette and component sizing matches the original React/Tailwind design
+   exactly (Inter font, slate/blue neutrals, rounded-xl cards, dark sidebar).
+   ============================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root{
+  /* Slate (Tailwind default palette) */
+  --slate-900:#0F172A; --slate-800:#1E293B; --slate-700:#334155; --slate-600:#475569;
+  --slate-500:#64748B; --slate-400:#94A3B8; --slate-300:#CBD5E1; --slate-200:#E2E8F0;
+  --slate-100:#F1F5F9; --slate-50:#F8FAFC;
+
+  /* Blue */
+  --blue-700:#1D4ED8; --blue-600:#2563EB; --blue-300:#93C5FD; --blue-100:#DBEAFE; --blue-50:#EFF6FF;
+
+  /* Emerald (technician role accent) */
+  --emerald-700:#047857; --emerald-600:#059669; --emerald-300:#6EE7B7; --emerald-100:#D1FAE5; --emerald-50:#ECFDF5;
+
+  /* Violet (user role accent) */
+  --violet-700:#6D28D9; --violet-600:#7C3AED; --violet-300:#C4B5FD; --violet-100:#EDE9FE; --violet-50:#F5F3FF;
+
+  /* Amber / Orange / Red / Green (status + priority) */
+  --amber-700:#B45309; --amber-600:#D97706; --amber-50:#FFFBEB;
+  --orange-700:#C2410C; --orange-600:#EA580C; --orange-50:#FFF7ED;
+  --red-700:#B91C1C; --red-600:#DC2626; --red-500:#EF4444; --red-50:#FEF2F2;
+  --green-700:#15803D; --green-600:#16A34A; --green-50:#F0FDF4;
+
+  --radius-xl:12px; --radius-lg:8px; --radius-full:999px;
+  --shadow-sm:0 1px 2px 0 rgba(0,0,0,.05);
+  --shadow-xl:0 20px 25px -5px rgba(0,0,0,.1), 0 8px 10px -6px rgba(0,0,0,.1);
+}
+
+*{ box-sizing:border-box; }
+html, body{ margin:0; padding:0; font-family:'Inter', system-ui, sans-serif; background:var(--slate-50); color:var(--slate-800); }
+a{ color:inherit; text-decoration:none; }
+h1,h2,h3{ font-family:'Inter', system-ui, sans-serif; }
+
+/* ---------------------------------------------------------------------------
+   App shell
+   --------------------------------------------------------------------------- */
+.gg-shell{ display:flex; min-height:100vh; }
+
+/* Sidebar - matches Sidebar.tsx: 240px, slate-900, logo+role label, nav list */
+.gg-sidebar{ width:240px; flex-shrink:0; background:var(--slate-900); color:#fff; display:flex; flex-direction:column; }
+.gg-sidebar .brand{
+  display:flex; align-items:center; gap:12px; padding:20px 16px;
+  border-bottom:1px solid rgba(51,65,85,.5);
+}
+.gg-sidebar .brand .logo-dot{
+  width:32px; height:32px; border-radius:var(--radius-lg); background:var(--blue-600);
+  display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; flex-shrink:0;
+}
+.gg-sidebar .brand .brand-text{ min-width:0; }
+.gg-sidebar .brand .brand-name{ font-weight:700; font-size:14px; letter-spacing:.02em; }
+.gg-sidebar .brand .brand-role{ font-size:12px; margin-top:1px; }
+.gg-sidebar .brand .brand-role.role-admin{ color:var(--blue-300); }
+.gg-sidebar .brand .brand-role.role-technician{ color:var(--emerald-300); }
+.gg-sidebar .brand .brand-role.role-user{ color:var(--violet-300); }
+
+.gg-nav{ flex:1; padding:16px 0; overflow-y:auto; }
+.gg-nav .nav-section-label{
+  padding:0 16px 8px 16px; font-size:11px; font-weight:600; color:var(--slate-500);
+  text-transform:uppercase; letter-spacing:.08em;
+}
+.gg-nav ul{ list-style:none; margin:0; padding:0 8px; display:flex; flex-direction:column; gap:2px; }
+.gg-nav .sidebar-item{
+  display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:var(--radius-lg);
+  color:var(--slate-300); font-size:14px; transition:background-color .15s, color .15s;
+}
+.gg-nav .sidebar-item .nav-icon{ width:20px; text-align:center; flex-shrink:0; font-size:15px; }
+.gg-nav .sidebar-item:hover{ background:var(--slate-800); color:#fff; }
+.gg-nav .sidebar-item.active{ background:var(--blue-600); color:#fff; font-weight:600; }
+
+.gg-sidebar .sidebar-bottom{ border-top:1px solid rgba(51,65,85,.5); padding:12px; }
+.gg-sidebar .sidebar-bottom .logout-link{
+  display:flex; align-items:center; gap:12px; padding:8px 12px; border-radius:var(--radius-lg);
+  font-size:14px; color:var(--slate-400); transition:background-color .15s, color .15s;
+}
+.gg-sidebar .sidebar-bottom .logout-link:hover{ background:var(--slate-800); color:#F87171; }
+
+/* Main column */
+.gg-main{ flex:1; display:flex; flex-direction:column; min-width:0; }
+
+/* TopNav - matches TopNav.tsx: h-16 white, breadcrumb/title, search, bell, profile */
+.gg-topnav{
+  height:64px; background:#fff; border-bottom:1px solid var(--slate-200);
+  display:flex; align-items:center; padding:0 24px; gap:16px; flex-shrink:0;
+}
+.gg-topnav .page-title{ flex:1; min-width:0; font-size:18px; font-weight:700; color:var(--slate-800); margin:0; }
+.gg-topnav .breadcrumb{ flex:1; min-width:0; font-size:15px; }
+.gg-topnav .breadcrumb a{ color:var(--slate-500); }
+.gg-topnav .breadcrumb a:hover{ color:var(--slate-700); }
+.gg-topnav .breadcrumb .crumb-sep{ color:var(--slate-300); margin:0 8px; }
+.gg-topnav .breadcrumb .crumb-current{ color:var(--slate-900); font-weight:700; }
+.gg-topnav .search-box{
+  position:relative; width:256px; flex-shrink:0;
+}
+.gg-topnav .search-box .search-icon{
+  position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--slate-400); pointer-events:none;
+}
+.gg-topnav .search-box input, .gg-topnav .search-box .search-fake{
+  width:100%; padding:8px 12px 8px 34px; font-size:14px; background:var(--slate-50);
+  border:1px solid var(--slate-200); border-radius:var(--radius-lg); color:var(--slate-400);
+}
+.gg-topnav .icon-btn{
+  position:relative; width:36px; height:36px; border-radius:var(--radius-lg); flex-shrink:0;
+  display:flex; align-items:center; justify-content:center; background:var(--slate-50);
+  border:1px solid var(--slate-200); color:var(--slate-600); cursor:pointer;
+}
+.gg-topnav .icon-btn:hover{ background:var(--slate-100); }
+.gg-topnav .icon-btn .notif-badge{
+  position:absolute; top:-3px; right:-3px; width:16px; height:16px; border-radius:50%;
+  background:var(--red-500); color:#fff; font-size:9px; font-weight:700;
+  display:flex; align-items:center; justify-content:center;
+}
+.gg-topnav .profile-chip{ display:flex; align-items:center; gap:10px; padding:4px 10px 4px 4px; border-radius:var(--radius-lg); flex-shrink:0; }
+.gg-topnav .profile-avatar{
+  width:32px; height:32px; border-radius:50%; background:var(--blue-600); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-weight:700; font-size:12px; flex-shrink:0;
+}
+.gg-topnav .profile-info{ line-height:1.3; }
+.gg-topnav .profile-name{ font-size:14px; font-weight:600; color:var(--slate-800); }
+.gg-topnav .profile-role-pill{
+  display:inline-block; font-size:11px; margin-top:2px; padding:1px 7px; border-radius:var(--radius-full); font-weight:600;
+}
+.gg-topnav .profile-role-pill.role-admin{ background:var(--blue-100); color:var(--blue-700); }
+.gg-topnav .profile-role-pill.role-technician{ background:var(--emerald-100); color:var(--emerald-700); }
+.gg-topnav .profile-role-pill.role-user{ background:var(--violet-100); color:var(--violet-700); }
+
+.gg-content{ padding:24px; flex:1; max-width:1280px; }
+
+/* ---------------------------------------------------------------------------
+   Cards
+   --------------------------------------------------------------------------- */
+.gg-card{ background:#fff; border:1px solid var(--slate-200); border-radius:var(--radius-xl); padding:20px; box-shadow:var(--shadow-sm); }
+.gg-card-header{
+  padding:16px 20px; border-bottom:1px solid var(--slate-100); display:flex; align-items:center; justify-content:space-between;
+  margin:-20px -20px 0 -20px;
+}
+.gg-card-header h3{ margin:0; font-weight:700; color:var(--slate-800); font-size:15px; }
+
+.gg-stat-card{ background:#fff; border:1px solid var(--slate-200); border-radius:var(--radius-xl); padding:20px; box-shadow:var(--shadow-sm); }
+.gg-stat-card .stat-icon{
+  width:40px; height:40px; border-radius:var(--radius-lg); display:flex; align-items:center; justify-content:center;
+  font-size:18px; margin-bottom:12px;
+}
+.gg-stat-card .stat-value{ font-size:28px; font-weight:800; line-height:1.1; margin-bottom:2px; }
+.gg-stat-card .stat-label{ font-size:14px; font-weight:600; color:var(--slate-700); }
+.gg-stat-card .stat-sub{ font-size:12px; color:var(--slate-400); margin-top:2px; }
+
+/* ---------------------------------------------------------------------------
+   Badges (driven by StatusColorMap.cs)
+   --------------------------------------------------------------------------- */
+.badge{ display:inline-flex; align-items:center; gap:6px; padding:3px 10px; border-radius:var(--radius-full); font-size:12px; font-weight:600; }
+.badge-amber{ background:var(--amber-50); } .badge-amber-text{ color:var(--amber-700); }
+.badge-blue{ background:var(--blue-50); } .badge-blue-text{ color:var(--blue-700); }
+.badge-violet{ background:var(--violet-50); } .badge-violet-text{ color:var(--violet-700); }
+.badge-green{ background:var(--green-50); } .badge-green-text{ color:var(--green-700); }
+.badge-red{ background:var(--red-50); } .badge-red-text{ color:var(--red-700); }
+.badge-orange{ background:var(--orange-50); } .badge-orange-text{ color:var(--orange-700); }
+.badge-slate{ background:var(--slate-100); } .badge-slate-text{ color:var(--slate-600); }
+.dot{ width:6px; height:6px; border-radius:50%; display:inline-block; }
+.dot-amber{ background:var(--amber-600); } .dot-blue{ background:var(--blue-600); }
+.dot-violet{ background:var(--violet-600); } .dot-green{ background:var(--green-600); }
+.dot-red{ background:var(--red-600); } .dot-orange{ background:var(--orange-600); } .dot-slate{ background:var(--slate-400); }
+
+/* ---------------------------------------------------------------------------
+   Forms (ASP.NET server controls)
+   --------------------------------------------------------------------------- */
+.gg-form-group{ margin-bottom:16px; }
+.gg-form-group label{ display:block; font-size:13px; font-weight:600; color:var(--slate-700); margin-bottom:6px; }
+.gg-input, .gg-select, .gg-textarea{
+  width:100%; padding:9px 12px; border:1px solid var(--slate-200); border-radius:var(--radius-lg);
+  font-family:'Inter', sans-serif; font-size:14px; color:var(--slate-800); background:#fff;
+}
+.gg-input:focus, .gg-select:focus, .gg-textarea:focus{
+  outline:none; border-color:var(--blue-300); box-shadow:0 0 0 3px var(--blue-100);
+}
+.gg-textarea{ resize:vertical; min-height:90px; }
+.field-error{ color:var(--red-700); font-size:12px; margin-top:4px; display:block; }
+.validation-summary{ background:var(--red-50); border:1px solid #FCA5A5; color:var(--red-700); padding:12px 16px; border-radius:var(--radius-lg); margin-bottom:16px; font-size:13px; }
+
+/* ---------------------------------------------------------------------------
+   Buttons
+   --------------------------------------------------------------------------- */
+.btn{ display:inline-flex; align-items:center; gap:8px; padding:9px 18px; border-radius:var(--radius-lg); font-weight:600; font-size:14px; border:none; cursor:pointer; transition:background-color .15s, border-color .15s; }
+.btn-primary{ background:var(--blue-600); color:#fff; } .btn-primary:hover{ background:var(--blue-700); }
+.btn-outline{ background:#fff; color:var(--slate-700); border:1px solid var(--slate-200); }
+.btn-outline:hover{ background:var(--slate-50); border-color:var(--slate-300); }
+.btn-danger{ background:var(--red-500); color:#fff; } .btn-danger:hover{ background:var(--red-600); }
+.btn-sm{ padding:6px 12px; font-size:13px; }
+
+/* ---------------------------------------------------------------------------
+   Tables - matches AdminDashboard.tsx table styling
+   --------------------------------------------------------------------------- */
+.gg-table{ width:100%; border-collapse:collapse; }
+.gg-table th{
+  text-align:left; font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.03em;
+  color:var(--slate-500); padding:12px 20px; border-bottom:1px solid var(--slate-100); background:var(--slate-50);
+}
+.gg-table td{ padding:13px 20px; border-bottom:1px solid var(--slate-50); font-size:14px; color:var(--slate-700); }
+.gg-table tr:hover td{ background:rgba(248,250,252,.6); }
+
+/* Quick-action tiles (dashboard) */
+.gg-action-tile{
+  display:flex; flex-direction:column; align-items:center; gap:8px; padding:16px;
+  border-radius:var(--radius-xl); border:1px solid var(--slate-200); transition:border-color .15s, background-color .15s;
+}
+.gg-action-tile:hover{ border-color:var(--blue-300); background:var(--blue-50); }
+.gg-action-tile .tile-icon{ font-size:22px; }
+.gg-action-tile .tile-label{ font-size:12px; font-weight:600; color:var(--slate-600); text-align:center; }
+
+/* Calendar month grid */
+.cal-grid{ display:grid; grid-template-columns:repeat(7,1fr); gap:4px; }
+.cal-weekday{ text-align:center; font-size:12px; font-weight:600; color:var(--slate-500); padding:6px 0; }
+.cal-day{
+  aspect-ratio:1; border-radius:var(--radius-lg); border:none; background:none; cursor:pointer;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  font-size:14px; color:var(--slate-700); width:100%;
+}
+.cal-day:hover{ background:var(--slate-50); }
+.cal-day.today{ background:var(--slate-100); font-weight:700; }
+.cal-day.selected{ background:var(--blue-600); color:#fff; font-weight:700; }
+.cal-day .cal-dots{ display:flex; gap:2px; }
+.cal-day .cal-dots span{ width:5px; height:5px; border-radius:50%; }
+.cal-blank{ aspect-ratio:1; }
+
+/* Toggle switches (Settings page boolean options) - checkbox + label CSS trick, no JS */
+.toggle-row{ display:flex; justify-content:space-between; align-items:flex-start; padding:14px 0; border-bottom:1px solid var(--slate-100); }
+.toggle-row:last-child{ border-bottom:none; }
+.toggle-row .toggle-title{ font-weight:600; font-size:14px; color:var(--slate-800); }
+.toggle-row .toggle-desc{ font-size:13px; color:var(--slate-500); margin-top:2px; }
+.toggle-switch{ position:relative; width:44px; height:24px; flex-shrink:0; }
+.toggle-switch input[type=checkbox]{ position:absolute; opacity:0; width:100%; height:100%; margin:0; cursor:pointer; z-index:1; }
+.toggle-switch .track{
+  position:absolute; inset:0; background:var(--slate-200); border-radius:999px; transition:background-color .15s;
+}
+.toggle-switch .track::after{
+  content:""; position:absolute; top:2px; left:2px; width:20px; height:20px; border-radius:50%; background:#fff;
+  box-shadow:0 1px 2px rgba(0,0,0,.2); transition:left .15s;
+}
+.toggle-switch input[type=checkbox]:checked ~ .track{ background:var(--blue-600); }
+.toggle-switch input[type=checkbox]:checked ~ .track::after{ left:22px; }
+
+/* Settings left tab nav */
+.settings-tab-nav{ display:flex; flex-direction:column; gap:2px; }
+.settings-tab-nav .settings-tab{
+  display:flex; align-items:center; gap:10px; padding:11px 14px; border-radius:var(--radius-lg);
+  color:var(--slate-600); font-size:14px; font-weight:600; text-align:left; background:none; border:none; cursor:pointer;
+}
+.settings-tab-nav .settings-tab:hover{ background:var(--slate-50); }
+.settings-tab-nav .settings-tab.active{ background:var(--blue-600); color:#fff; }
+
+/* Status tab bar (Requests page) */
+.status-tab{
+  display:inline-block; padding:9px 16px; border-radius:var(--radius-lg); border:1px solid var(--slate-200);
+  background:#fff; color:var(--slate-600); font-size:14px; font-weight:600;
+}
+.status-tab.active{ background:var(--blue-600); border-color:var(--blue-600); color:#fff; }
+
+/* ---------------------------------------------------------------------------
+   Login page - split screen (dark brand panel + white sign-in panel)
+   --------------------------------------------------------------------------- */
+.login-split{ display:flex; min-height:100vh; }
+.login-left{
+  width:42%; min-width:380px; background:radial-gradient(circle at 20% 20%, #1E293B, var(--slate-900) 60%);
+  color:#fff; padding:48px; display:flex; flex-direction:column; justify-content:space-between;
+}
+.login-left .brand-row{ display:flex; align-items:center; gap:12px; }
+.login-left .brand-row .logo-dot{
+  width:44px; height:44px; border-radius:var(--radius-lg); background:var(--blue-600);
+  display:flex; align-items:center; justify-content:center; font-weight:800; font-size:17px; flex-shrink:0;
+}
+.login-left .brand-row .brand-name{ font-weight:700; font-size:18px; }
+.login-left .brand-row .brand-tagline{ font-size:13px; color:var(--slate-400); }
+.login-left .hero-title{ font-size:38px; font-weight:800; line-height:1.15; margin:0 0 16px 0; }
+.login-left .hero-subtitle{ font-size:15px; color:var(--slate-400); max-width:420px; line-height:1.5; }
+.login-left .feature-list{ display:flex; flex-direction:column; gap:18px; }
+.login-left .feature-item{ display:flex; gap:14px; align-items:flex-start; }
+.login-left .feature-icon{
+  width:40px; height:40px; border-radius:var(--radius-lg); background:rgba(255,255,255,.08);
+  display:flex; align-items:center; justify-content:center; font-size:17px; flex-shrink:0;
+}
+.login-left .feature-title{ font-weight:700; font-size:14px; }
+.login-left .feature-desc{ font-size:13px; color:var(--slate-400); margin-top:1px; }
+
+.login-right{ flex:1; display:flex; align-items:center; justify-content:center; background:var(--slate-50); padding:24px; }
+.login-form-wrap{ width:100%; max-width:460px; }
+.login-form-wrap h2{ font-size:27px; margin:0 0 4px 0; color:var(--slate-900); }
+.login-form-wrap .form-subtitle{ color:var(--slate-500); margin:0 0 24px 0; font-size:14px; }
+
+.role-tabs-label{ font-size:11px; font-weight:700; color:var(--slate-500); text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px; display:block; }
+.role-tabs{ display:flex; gap:8px; margin-bottom:20px; }
+.role-tabs table{ width:100%; border-collapse:collapse; }
+.role-tabs td{ padding:0 4px 0 0; }
+.role-tabs input[type=radio]{ position:absolute; opacity:0; width:1px; height:1px; }
+.role-tabs label{
+  display:block; text-align:center; padding:10px 8px; border:1px solid var(--slate-200); border-radius:var(--radius-lg);
+  font-size:14px; font-weight:600; color:var(--slate-600); cursor:pointer; background:#fff; transition:border-color .15s, background-color .15s;
+}
+.role-tabs input[type=radio]:checked + label{ border-color:var(--blue-600); background:var(--blue-50); color:var(--blue-700); }
+
+.login-options-row{ display:flex; justify-content:space-between; align-items:center; margin:4px 0 20px 0; font-size:13px; }
+.login-options-row a{ color:var(--blue-600); font-weight:600; }
+.login-options-row .remember-me{ display:flex; align-items:center; gap:6px; color:var(--slate-600); }
+
+.login-shell{ min-height:100vh; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,var(--slate-900),var(--slate-800)); }
+.login-card{ width:400px; background:#fff; border-radius:16px; padding:36px; box-shadow:var(--shadow-xl); }
+.login-card .logo{
+  width:48px; height:48px; border-radius:var(--radius-xl); background:var(--blue-600); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-weight:800; font-size:20px; margin-bottom:16px;
+}
+
+/* ---------------------------------------------------------------------------
+   Report / print capture area
+   --------------------------------------------------------------------------- */
+#reportCaptureArea{ background:#fff; padding:24px; }
+.report-header{ display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; padding-bottom:16px; border-bottom:2px solid var(--slate-100); }
