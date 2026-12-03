@@ -28,21 +28,18 @@
 
                 <div class="feature-list">
                     <div class="feature-item">
-                        <span class="feature-icon">&#9881;</span>
                         <div>
                             <div class="feature-title">Equipment Tracking</div>
                             <div class="feature-desc">Monitor all assets in real-time</div>
                         </div>
                     </div>
                     <div class="feature-item">
-                        <span class="feature-icon">&#128203;</span>
                         <div>
                             <div class="feature-title">Request Management</div>
                             <div class="feature-desc">Streamlined workflow from request to resolution</div>
                         </div>
                     </div>
                     <div class="feature-item">
-                        <span class="feature-icon">&#128101;</span>
                         <div>
                             <div class="feature-title">Team Coordination</div>
                             <div class="feature-desc">Assign and track technician tasks</div>

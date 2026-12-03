@@ -61,8 +61,9 @@
                     <ItemTemplate>
                         <asp:PlaceHolder runat="server" Visible='<%# (bool)Eval("IsBlank") %>'><div class="cal-blank"></div></asp:PlaceHolder>
                         <asp:LinkButton runat="server" Visible='<%# !(bool)Eval("IsBlank") %>' CommandName="SelectDay" CommandArgument='<%# Eval("DayNumber") %>'
-                            CssClass='<%# "cal-day" + ((bool)Eval("IsToday") ? " today" : "") + ((bool)Eval("IsSelected") ? " selected" : "") %>' CausesValidation="false">
+                            CssClass='<%# "cal-day" + ((bool)Eval("IsToday") ? " today" : "") + ((bool)Eval("IsSelected") ? " selected" : "") + ((bool)Eval("HasRequest") ? " has-request" : "") %>' CausesValidation="false">
                             <%# Eval("DayNumber") %>
+                            <%# Eval("BubbleHtml") %>
                             <span class="cal-dots"><%# Eval("DotsHtml") %></span>
                         </asp:LinkButton>
                     </ItemTemplate>
@@ -81,7 +82,7 @@
                             <span class="badge <%# GetCss(Eval("Priority")) %>"><%# Eval("Priority") %></span>
                         </div>
                         <div style="font-weight:600; margin-top:4px;"><%# Eval("Title") %></div>
-                        <div style="font-size:13px; color:var(--slate-500);">&#128100; <%# Eval("AssignedToName") ?? "Unassigned" %></div>
+                        <div style="font-size:13px; color:var(--slate-500);"><%# Eval("AssignedToName") ?? "Unassigned" %></div>
                     </div>
                 </ItemTemplate>
             </asp:Repeater>

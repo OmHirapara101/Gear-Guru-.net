@@ -3,39 +3,35 @@
 
     <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:24px;">
         <div class="gg-stat-card">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-                <div class="stat-icon" style="background:var(--slate-100); color:var(--slate-700);">&#9881;</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span class="stat-label" style="margin:0;">Total Equipment</span>
                 <span style="font-size:12px; color:var(--slate-400);"><asp:Literal ID="litMonthLabel1" runat="server" /></span>
             </div>
             <div class="stat-value" style="color:var(--blue-600);"><asp:Literal ID="litTotalEquipment" runat="server" /></div>
-            <div class="stat-label">Total Equipment</div>
             <div class="stat-sub"><asp:Literal ID="litUnderMaintenanceSub" runat="server" /></div>
         </div>
         <div class="gg-stat-card">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-                <div class="stat-icon" style="background:var(--amber-50); color:var(--amber-600);">&#128203;</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span class="stat-label" style="margin:0;">Open Requests</span>
                 <span style="font-size:12px; color:var(--slate-400);"><asp:Literal ID="litMonthLabel2" runat="server" /></span>
             </div>
             <div class="stat-value" style="color:var(--orange-600);"><asp:Literal ID="litOpenRequests" runat="server" /></div>
-            <div class="stat-label">Open Requests</div>
             <div class="stat-sub"><asp:Literal ID="litCriticalOpenSub" runat="server" /></div>
         </div>
         <div class="gg-stat-card">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-                <div class="stat-icon" style="background:var(--green-50); color:var(--green-600);">&#128100;</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span class="stat-label" style="margin:0;">Active Technicians</span>
                 <span style="font-size:12px; color:var(--slate-400);"><asp:Literal ID="litMonthLabel3" runat="server" /></span>
             </div>
             <div class="stat-value" style="color:var(--green-600);"><asp:Literal ID="litActiveTech" runat="server" /></div>
-            <div class="stat-label">Active Technicians</div>
             <div class="stat-sub"><asp:Literal ID="litOnTaskSub" runat="server" /></div>
         </div>
         <div class="gg-stat-card">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-                <div class="stat-icon" style="background:var(--green-50); color:var(--green-600);">&#9989;</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span class="stat-label" style="margin:0;">Completed This Month</span>
                 <span style="font-size:12px; color:var(--slate-400);"><asp:Literal ID="litMonthLabel4" runat="server" /></span>
             </div>
             <div class="stat-value" style="color:var(--violet-600);"><asp:Literal ID="litCompleted" runat="server" /></div>
-            <div class="stat-label">Completed This Month</div>
             <div class="stat-sub">&nbsp;</div>
         </div>
     </div>

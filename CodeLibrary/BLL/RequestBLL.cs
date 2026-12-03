@@ -39,7 +39,27 @@ namespace GearGuruWeb.BLL
                 throw new ArgumentException("Invalid priority.");
 
             req.RequestCode = _dal.GetNextCode();
-            return _dal.Insert(req);
+            int newId = _dal.Insert(req);
+
+            // Automatically assign request to an available technician who has fewer than 3 active tasks
+            try
+            {
+                var created = _dal.GetById(newId);
+                if (created != null && (!created.AssignedToUserId.HasValue || created.AssignedToUserId.Value == 0))
+                {
+                    int? techId = _dal.FindAvailableTechnicianForAutoAssign(3);
+                    if (techId.HasValue)
+                    {
+                        _dal.AssignTechnician(newId, techId.Value, req.SubmittedByUserId, "Automatically assigned to technician with fewer than 3 active tasks.");
+                    }
+                }
+            }
+            catch
+            {
+                // Non-fatal: ensure request creation still succeeds
+            }
+
+            return newId;
         }
 
         public void UpdateStatus(int requestId, string newStatus, int byUserId, string note)

@@ -30,6 +30,41 @@ public partial class Technician_Calendar
     protected global::System.Web.UI.WebControls.LinkButton btnNext;
 
     /// <summary>
+    /// rptDays control.
+    /// </summary>
+    protected global::System.Web.UI.WebControls.Repeater rptDays;
+
+    /// <summary>
+    /// litSelectedDateLabel control.
+    /// </summary>
+    protected global::System.Web.UI.WebControls.Literal litSelectedDateLabel;
+
+    /// <summary>
+    /// litSelectedCount control.
+    /// </summary>
+    protected global::System.Web.UI.WebControls.Literal litSelectedCount;
+
+    /// <summary>
+    /// rptSelectedDayTasks control.
+    /// </summary>
+    protected global::System.Web.UI.WebControls.Repeater rptSelectedDayTasks;
+
+    /// <summary>
+    /// lblNoTasksThisDay control.
+    /// </summary>
+    protected global::System.Web.UI.WebControls.Label lblNoTasksThisDay;
+
+    /// <summary>
+    /// rptThisWeek control.
+    /// </summary>
+    protected global::System.Web.UI.WebControls.Repeater rptThisWeek;
+
+    /// <summary>
+    /// lblNoThisWeek control.
+    /// </summary>
+    protected global::System.Web.UI.WebControls.Label lblNoThisWeek;
+
+    /// <summary>
     /// rptEvents control.
     /// </summary>
     protected global::System.Web.UI.WebControls.Repeater rptEvents;
@@ -38,5 +73,4 @@ public partial class Technician_Calendar
     /// lblEmpty control.
     /// </summary>
     protected global::System.Web.UI.WebControls.Label lblEmpty;
-
 }

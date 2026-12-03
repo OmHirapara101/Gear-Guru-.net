@@ -15,10 +15,6 @@ public partial class Technician_TechnicianMaster : System.Web.UI.MasterPage
         var user = new UserBLL().GetById(SessionHelper.CurrentUserId);
         litInitials.Text = user != null ? user.Initials : "?";
 
-        var unread = new NotificationBLL().GetUnreadCount(SessionHelper.CurrentUserId);
-        notifBadge.Visible = unread > 0;
-        litNotifBadgeText.Text = unread > 0 ? unread.ToString() : "";
-
         litPageTitle.Text = string.IsNullOrEmpty(Page.Title) ? "Dashboard" : Page.Title;
         bool isDashboard = string.Equals(System.IO.Path.GetFileName(Request.Path), "Dashboard.aspx", StringComparison.OrdinalIgnoreCase);
         lnkHome.Visible = !isDashboard;

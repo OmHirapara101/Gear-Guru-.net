@@ -22,7 +22,6 @@ public partial class Admin_Settings : System.Web.UI.Page
         if (!IsPostBack)
         {
             LoadGeneral();
-            LoadNotifications();
             LoadSecurity();
             LoadUsers();
         }
@@ -32,16 +31,15 @@ public partial class Admin_Settings : System.Web.UI.Page
     private void ApplyActiveTab()
     {
         mvSettings.ActiveViewIndex = ActiveTab;
-        var tabs = new[] { tabGeneral, tabNotifications, tabUserMgmt, tabSecurity, tabIntegrations };
+        var tabs = new[] { tabGeneral, tabUserMgmt, tabSecurity, tabIntegrations };
         for (int i = 0; i < tabs.Length; i++)
             tabs[i].CssClass = "settings-tab" + (i == ActiveTab ? " active" : "");
     }
 
     protected void tabGeneral_Click(object sender, EventArgs e) { ActiveTab = 0; ApplyActiveTab(); }
-    protected void tabNotifications_Click(object sender, EventArgs e) { ActiveTab = 1; ApplyActiveTab(); }
-    protected void tabUserMgmt_Click(object sender, EventArgs e) { ActiveTab = 2; LoadUsers(); ApplyActiveTab(); }
-    protected void tabSecurity_Click(object sender, EventArgs e) { ActiveTab = 3; ApplyActiveTab(); }
-    protected void tabIntegrations_Click(object sender, EventArgs e) { ActiveTab = 4; ApplyActiveTab(); }
+    protected void tabUserMgmt_Click(object sender, EventArgs e) { ActiveTab = 1; LoadUsers(); ApplyActiveTab(); }
+    protected void tabSecurity_Click(object sender, EventArgs e) { ActiveTab = 2; ApplyActiveTab(); }
+    protected void tabIntegrations_Click(object sender, EventArgs e) { ActiveTab = 3; ApplyActiveTab(); }
 
     // ---------------- General ----------------
     private void LoadGeneral()
@@ -74,38 +72,6 @@ public partial class Admin_Settings : System.Web.UI.Page
         _settingsBll.Save("SlaHighHours", txtSlaHigh.Text.Trim());
         _settingsBll.Save("SlaMediumHours", txtSlaMedium.Text.Trim());
         _settingsBll.Save("SlaLowHours", txtSlaLow.Text.Trim());
-        ShowSaved();
-    }
-
-    // ---------------- Notifications ----------------
-    private void LoadNotifications()
-    {
-        var all = _settingsBll.GetAll();
-        chkNewRequest.Checked = GetBool(all, "NotifyNewRequest", true);
-        chkTechAssignment.Checked = GetBool(all, "NotifyTechAssignment", true);
-        chkStatusUpdate.Checked = GetBool(all, "NotifyStatusUpdate", true);
-        chkCriticalAlerts.Checked = GetBool(all, "NotifyCriticalAlert", true);
-        chkWeeklyDigest.Checked = GetBool(all, "NotifyWeeklyDigest", false);
-        chkSlaBreach.Checked = GetBool(all, "NotifySlaBreach", true);
-        chkOverdueReminder.Checked = GetBool(all, "NotifyOverdueReminder", true);
-        txtSenderName.Text = Get(all, "SenderName", "GearGuru Notifications");
-        txtSenderEmail.Text = Get(all, "SenderEmail", "noreply@gearguru.in");
-        txtEmailFooter.Text = Get(all, "EmailFooter", "GearGuru Pvt. Ltd.");
-    }
-
-    protected void btnSaveNotifications_Click(object sender, EventArgs e)
-    {
-        if (!Page.IsValid) return;
-        _settingsBll.Save("NotifyNewRequest", B(chkNewRequest.Checked));
-        _settingsBll.Save("NotifyTechAssignment", B(chkTechAssignment.Checked));
-        _settingsBll.Save("NotifyStatusUpdate", B(chkStatusUpdate.Checked));
-        _settingsBll.Save("NotifyCriticalAlert", B(chkCriticalAlerts.Checked));
-        _settingsBll.Save("NotifyWeeklyDigest", B(chkWeeklyDigest.Checked));
-        _settingsBll.Save("NotifySlaBreach", B(chkSlaBreach.Checked));
-        _settingsBll.Save("NotifyOverdueReminder", B(chkOverdueReminder.Checked));
-        _settingsBll.Save("SenderName", txtSenderName.Text.Trim());
-        _settingsBll.Save("SenderEmail", txtSenderEmail.Text.Trim());
-        _settingsBll.Save("EmailFooter", txtEmailFooter.Text.Trim());
         ShowSaved();
     }
 

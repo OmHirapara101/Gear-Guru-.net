@@ -38,6 +38,39 @@ namespace GearGuruWeb.DAL
             }
         }
 
+        public int? FindAvailableTechnicianForAutoAssign(int maxActiveTasks = 3)
+        {
+            string query = @"
+                SELECT TOP 1 u.UserId
+                FROM dbo.Users u
+                LEFT JOIN dbo.MaintenanceRequests r 
+                    ON r.AssignedToUserId = u.UserId 
+                   AND r.IsDeleted = 0 
+                   AND r.Status IN ('Assigned', 'In Progress')
+                WHERE u.Role = 'Technician' 
+                  AND u.IsActive = 1 
+                  AND ISNULL(u.TechStatus, 'Available') <> 'Off Duty'
+                GROUP BY u.UserId, u.TechStatus
+                HAVING COUNT(r.RequestId) < @MaxTasks
+                ORDER BY COUNT(r.RequestId) ASC, 
+                         CASE WHEN ISNULL(u.TechStatus, 'Available') = 'Available' THEN 0 ELSE 1 END, 
+                         u.UserId ASC;";
+
+            using (var conn = new SqlConnection(System.Configuration.ConfigurationManager
+                       .ConnectionStrings["GearGuruConnection"].ConnectionString))
+            using (var cmd = new SqlCommand(query, conn))
+            {
+                cmd.Parameters.Add(new SqlParameter("@MaxTasks", SqlDbType.Int) { Value = maxActiveTasks });
+                conn.Open();
+                object result = cmd.ExecuteScalar();
+                if (result != null && result != DBNull.Value)
+                {
+                    return Convert.ToInt32(result);
+                }
+                return null;
+            }
+        }
+
         public int Insert(MaintenanceRequest req)
         {
             var outputParam = DbHelper.OutputParam("@NewRequestId", SqlDbType.Int);

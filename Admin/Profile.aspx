@@ -82,14 +82,14 @@
                     <div class="gg-card" style="margin-bottom:16px;">
                         <h3 style="margin-top:0;">Role &amp; Permissions</h3>
                         <span class="badge badge-blue badge-blue-text" style="margin-bottom:10px; display:inline-block;">Administrator</span>
-                        <div style="font-size:13px; line-height:2;">
-                            <div>&#9989; Manage equipment</div>
-                            <div>&#9989; Assign technicians</div>
-                            <div>&#9989; View all requests</div>
-                            <div>&#9989; Manage teams</div>
-                            <div>&#9989; Generate reports</div>
-                            <div>&#9989; System settings</div>
-                        </div>
+                        <ul style="padding-left:18px; margin:0; font-size:13px; line-height:2; color:var(--slate-700);">
+                            <li>Manage equipment</li>
+                            <li>Assign technicians</li>
+                            <li>View all requests</li>
+                            <li>Manage teams</li>
+                            <li>Generate reports</li>
+                            <li>System settings</li>
+                        </ul>
                     </div>
                     <div class="gg-card">
                         <h3 style="margin-top:0;">Account Details</h3>
@@ -136,7 +136,7 @@
                 <asp:Repeater ID="rptActivity" runat="server">
                     <ItemTemplate>
                         <div style="display:flex; gap:12px; padding:14px 0; border-bottom:1px solid var(--slate-100);">
-                            <div style="width:36px;height:36px; border-radius:50%; background:var(--slate-100); display:flex; align-items:center; justify-content:center; flex-shrink:0;">&#128221;</div>
+                            <div style="width:8px; height:8px; border-radius:50%; background:var(--blue-600); margin-top:6px; flex-shrink:0;"></div>
                             <div>
                                 <div style="font-weight:600;"><%# Eval("Action") %></div>
                                 <div style="font-size:12px; color:var(--slate-400);"><%# Eval("CreatedAt", "{0:yyyy-MM-dd HH:mm}") %></div>

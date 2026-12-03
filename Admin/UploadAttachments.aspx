@@ -14,9 +14,8 @@
         </div>
     </div>
 
-    <div class="gg-card" style="margin-bottom:16px; border:2px dashed var(--slate-200); text-align:center; padding:40px 20px;">
-        <div style="font-size:38px;">&#128193;</div>
-        <p style="font-weight:600; margin:8px 0 2px 0;">Drop files here or click to browse</p>
+    <div class="gg-card" style="margin-bottom:16px; border:2px dashed var(--slate-200); text-align:center; padding:32px 20px;">
+        <p style="font-weight:600; margin:0 0 4px 0; font-size:16px;">Drop files here or click to browse</p>
         <p style="color:var(--slate-400); font-size:13px; margin:0 0 16px 0;">Supports PDF, JPG, PNG, XLSX, DOCX &middot; Max 25 MB per file</p>
         <asp:FileUpload ID="fileUpload" runat="server" CssClass="gg-input" style="max-width:360px; margin:0 auto;" />
         <asp:CustomValidator ID="cvFile" runat="server" CssClass="field-error" Display="Dynamic"

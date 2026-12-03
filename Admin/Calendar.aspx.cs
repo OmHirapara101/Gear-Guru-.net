@@ -67,12 +67,14 @@ public partial class Admin_Calendar : System.Web.UI.Page
 
         var cells = new List<object>();
         for (int i = 0; i < leadingBlanks; i++)
-            cells.Add(new { IsBlank = true, DayNumber = 0, IsToday = false, IsSelected = false, DotsHtml = "" });
+            cells.Add(new { IsBlank = true, DayNumber = 0, IsToday = false, IsSelected = false, HasRequest = false, BubbleHtml = "", DotsHtml = "" });
 
         for (int d = 1; d <= daysInMonth; d++)
         {
             var date = new DateTime(Year, Month, d);
             var dayEvents = events.Where(ev => ev.EventDate.Date == date.Date).ToList();
+            bool hasRequest = dayEvents.Count > 0;
+            string bubbleHtml = hasRequest ? string.Format("<span class=\"cal-bubble\" title=\"{0} task(s)\">{0}</span>", dayEvents.Count) : "";
             string dots = string.Join("", dayEvents.Select(ev => StatusColorMap.Get(ev.Priority).HexDot)
                                                     .Distinct().Take(3)
                                                     .Select(hex => "<span style=\"background:" + hex + "\"></span>"));
@@ -82,6 +84,8 @@ public partial class Admin_Calendar : System.Web.UI.Page
                 DayNumber = d,
                 IsToday = date.Date == DateTime.Today,
                 IsSelected = d == SelectedDay,
+                HasRequest = hasRequest,
+                BubbleHtml = bubbleHtml,
                 DotsHtml = dots
             });
         }

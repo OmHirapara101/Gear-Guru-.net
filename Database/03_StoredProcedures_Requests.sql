@@ -73,14 +73,90 @@ CREATE OR ALTER PROCEDURE dbo.sp_Request_Insert
 AS
 BEGIN
     SET NOCOUNT ON;
-    BEGIN TRAN;
-        INSERT INTO dbo.MaintenanceRequests (RequestCode, Title, EquipmentId, Location, Priority, Status, Description, SubmittedByUserId)
-        VALUES (@RequestCode, @Title, @EquipmentId, @Location, @Priority, 'Pending', @Description, @SubmittedByUserId);
+    SET XACT_ABORT ON;
+
+    BEGIN TRY
+        BEGIN TRANSACTION;
+
+        /*
+           Pick the least-loaded active technician who has capacity.  Holding an
+           update lock on the technician rows serializes concurrent submissions,
+           preventing multiple requests from pushing one technician above 3
+           active tasks at the same time.
+        */
+        DECLARE @TechnicianUserId INT = NULL;
+        DECLARE @TechnicianName NVARCHAR(120) = NULL;
+
+        ;WITH TechnicianWorkload AS
+        (
+            SELECT u.UserId,
+                   u.FullName,
+                   u.TechStatus,
+                   COUNT(r.RequestId) AS ActiveTasks
+            FROM dbo.Users u WITH (UPDLOCK, HOLDLOCK)
+            LEFT JOIN dbo.MaintenanceRequests r WITH (UPDLOCK, HOLDLOCK)
+                ON r.AssignedToUserId = u.UserId
+               AND r.IsDeleted = 0
+               AND r.Status IN ('Assigned', 'In Progress')
+            WHERE u.Role = 'Technician'
+              AND u.IsActive = 1
+              AND ISNULL(u.TechStatus, 'Available') <> 'Off Duty'
+            GROUP BY u.UserId, u.FullName, u.TechStatus
+            HAVING COUNT(r.RequestId) < 3
+        )
+        SELECT TOP (1)
+               @TechnicianUserId = UserId,
+               @TechnicianName = FullName
+        FROM TechnicianWorkload
+        ORDER BY ActiveTasks ASC,
+                 CASE WHEN ISNULL(TechStatus, 'Available') = 'Available' THEN 0 ELSE 1 END,
+                 UserId ASC;
+
+        INSERT INTO dbo.MaintenanceRequests
+            (RequestCode, Title, EquipmentId, Location, Priority, Status, Description, SubmittedByUserId, AssignedToUserId)
+        VALUES
+            (@RequestCode, @Title, @EquipmentId, @Location, @Priority,
+             CASE WHEN @TechnicianUserId IS NULL THEN 'Pending' ELSE 'Assigned' END,
+             @Description, @SubmittedByUserId, @TechnicianUserId);
         SET @NewRequestId = SCOPE_IDENTITY();
 
         INSERT INTO dbo.RequestTimeline (RequestId, Action, ByUserId, Note)
         VALUES (@NewRequestId, 'Request submitted', @SubmittedByUserId, @Description);
-    COMMIT TRAN;
+
+        IF @TechnicianUserId IS NOT NULL
+        BEGIN
+            UPDATE dbo.Users
+            SET TechStatus = 'On Task'
+            WHERE UserId = @TechnicianUserId
+              AND TechStatus = 'Available';
+
+            INSERT INTO dbo.RequestTimeline (RequestId, Action, ByUserId, Note)
+            VALUES
+                (@NewRequestId, 'Technician automatically assigned: ' + @TechnicianName,
+                 @SubmittedByUserId,
+                 'Assigned automatically to the technician with fewer than 3 active tasks.');
+
+            /* A request assignment is also a technician calendar item. */
+            INSERT INTO dbo.CalendarEvents
+                (EventCode, Title, EventDate, RequestId, AssignedToUserId, Priority, EventType)
+            VALUES
+                (@RequestCode, @Title, CONVERT(DATE, SYSDATETIME()), @NewRequestId,
+                 @TechnicianUserId, @Priority, 'Request');
+
+            IF OBJECT_ID('dbo.Notifications', 'U') IS NOT NULL
+            BEGIN
+                INSERT INTO dbo.Notifications (UserId, Message)
+                VALUES
+                    (@TechnicianUserId, 'New request ' + @RequestCode + ' has been assigned to you: ' + @Title);
+            END
+        END
+
+        COMMIT TRANSACTION;
+    END TRY
+    BEGIN CATCH
+        IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+        THROW;
+    END CATCH
 END
 GO
 
@@ -107,17 +183,47 @@ CREATE OR ALTER PROCEDURE dbo.sp_Request_AssignTechnician
 AS
 BEGIN
     SET NOCOUNT ON;
-    BEGIN TRAN;
+    SET XACT_ABORT ON;
+
+    BEGIN TRY
+        BEGIN TRANSACTION;
         UPDATE dbo.MaintenanceRequests
         SET AssignedToUserId = @TechnicianUserId,
             Status = CASE WHEN Status = 'Pending' THEN 'Assigned' ELSE Status END,
             UpdatedAt = SYSUTCDATETIME()
         WHERE RequestId = @RequestId;
 
+        UPDATE dbo.Users
+        SET TechStatus = 'On Task'
+        WHERE UserId = @TechnicianUserId
+          AND TechStatus = 'Available';
+
+        /* Keep manually assigned requests visible in the assigned technician's calendar. */
+        IF EXISTS (SELECT 1 FROM dbo.CalendarEvents WHERE RequestId = @RequestId)
+        BEGIN
+            UPDATE dbo.CalendarEvents
+            SET AssignedToUserId = @TechnicianUserId
+            WHERE RequestId = @RequestId;
+        END
+        ELSE
+        BEGIN
+            INSERT INTO dbo.CalendarEvents
+                (EventCode, Title, EventDate, RequestId, AssignedToUserId, Priority, EventType)
+            SELECT RequestCode, Title, CONVERT(DATE, SYSDATETIME()), RequestId,
+                   @TechnicianUserId, Priority, 'Request'
+            FROM dbo.MaintenanceRequests
+            WHERE RequestId = @RequestId;
+        END
+
         INSERT INTO dbo.RequestTimeline (RequestId, Action, ByUserId, Note)
         SELECT @RequestId, 'Technician assigned: ' + u.FullName, @ByUserId, @Note
         FROM dbo.Users u WHERE u.UserId = @TechnicianUserId;
-    COMMIT TRAN;
+        COMMIT TRANSACTION;
+    END TRY
+    BEGIN CATCH
+        IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+        THROW;
+    END CATCH
 END
 GO
 

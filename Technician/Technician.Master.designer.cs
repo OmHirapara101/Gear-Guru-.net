@@ -22,10 +22,6 @@ public partial class Technician_TechnicianMaster
 
     protected global::System.Web.UI.WebControls.Literal litPageTitle;
 
-    protected global::System.Web.UI.HtmlControls.HtmlGenericControl notifBadge;
-
-    protected global::System.Web.UI.WebControls.Literal litNotifBadgeText;
-
     protected global::System.Web.UI.WebControls.Literal litInitials;
 
     protected global::System.Web.UI.WebControls.Literal litUserName;

@@ -5,9 +5,9 @@
     <p style="color:#64748B; margin:0 0 20px 0;">Here's what's on your plate today.</p>
 
     <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:24px;">
-        <div class="gg-stat-card"><div class="stat-icon" style="background:var(--blue-50); color:var(--blue-600);">&#128203;</div><div class="stat-value"><asp:Literal ID="litTotalAssigned" runat="server" /></div><div class="stat-label">Total Assigned</div></div>
-        <div class="gg-stat-card"><div class="stat-icon" style="background:var(--amber-50); color:var(--amber-600);">&#9203;</div><div class="stat-value"><asp:Literal ID="litActiveTasks" runat="server" /></div><div class="stat-label">Active Tasks</div></div>
-        <div class="gg-stat-card"><div class="stat-icon" style="background:var(--green-50); color:var(--green-600);">&#9989;</div><div class="stat-value"><asp:Literal ID="litCompleted" runat="server" /></div><div class="stat-label">Completed</div></div>
+        <div class="gg-stat-card"><div class="stat-value"><asp:Literal ID="litTotalAssigned" runat="server" /></div><div class="stat-label">Total Assigned</div></div>
+        <div class="gg-stat-card"><div class="stat-value"><asp:Literal ID="litActiveTasks" runat="server" /></div><div class="stat-label">Active Tasks</div></div>
+        <div class="gg-stat-card"><div class="stat-value"><asp:Literal ID="litCompleted" runat="server" /></div><div class="stat-label">Completed</div></div>
     </div>
 
     <div class="gg-card">

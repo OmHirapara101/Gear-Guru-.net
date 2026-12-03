@@ -6,11 +6,10 @@
 
     <div style="display:grid; grid-template-columns:220px 1fr; gap:16px; align-items:start;">
         <div class="gg-card settings-tab-nav">
-            <asp:LinkButton runat="server" ID="tabGeneral" CssClass="settings-tab" OnClick="tabGeneral_Click">&#9881; General</asp:LinkButton>
-            <asp:LinkButton runat="server" ID="tabNotifications" CssClass="settings-tab" OnClick="tabNotifications_Click">&#128276; Notifications</asp:LinkButton>
-            <asp:LinkButton runat="server" ID="tabUserMgmt" CssClass="settings-tab" OnClick="tabUserMgmt_Click">&#128101; User Management</asp:LinkButton>
-            <asp:LinkButton runat="server" ID="tabSecurity" CssClass="settings-tab" OnClick="tabSecurity_Click">&#128274; Security</asp:LinkButton>
-            <asp:LinkButton runat="server" ID="tabIntegrations" CssClass="settings-tab" OnClick="tabIntegrations_Click">&#128279; Integrations</asp:LinkButton>
+            <asp:LinkButton runat="server" ID="tabGeneral" CssClass="settings-tab" OnClick="tabGeneral_Click"><svg class="tab-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>General</asp:LinkButton>
+            <asp:LinkButton runat="server" ID="tabUserMgmt" CssClass="settings-tab" OnClick="tabUserMgmt_Click"><svg class="tab-svg" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>User Management</asp:LinkButton>
+            <asp:LinkButton runat="server" ID="tabSecurity" CssClass="settings-tab" OnClick="tabSecurity_Click"><svg class="tab-svg" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Security</asp:LinkButton>
+            <asp:LinkButton runat="server" ID="tabIntegrations" CssClass="settings-tab" OnClick="tabIntegrations_Click"><svg class="tab-svg" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Integrations</asp:LinkButton>
         </div>
 
         <div>
@@ -97,60 +96,6 @@
 
                     <div style="text-align:right;">
                         <asp:Button ID="btnSaveGeneral" runat="server" Text="Save General Settings" CssClass="btn btn-primary" ValidationGroup="GeneralGroup" OnClick="btnSaveGeneral_Click" />
-                    </div>
-                </asp:View>
-
-                <!-- ===================== NOTIFICATIONS ===================== -->
-                <asp:View ID="viewNotifications" runat="server">
-                    <div class="gg-card" style="margin-bottom:16px;">
-                        <h3 style="margin-top:0;">Email Notifications</h3>
-
-                        <div class="toggle-row">
-                            <div><div class="toggle-title">New Request Submitted</div><div class="toggle-desc">Notify admin when any user submits a maintenance request</div></div>
-                            <span class="toggle-switch"><asp:CheckBox ID="chkNewRequest" runat="server" /><span class="track"></span></span>
-                        </div>
-                        <div class="toggle-row">
-                            <div><div class="toggle-title">Technician Assignment</div><div class="toggle-desc">Notify technician when a request is assigned to them</div></div>
-                            <span class="toggle-switch"><asp:CheckBox ID="chkTechAssignment" runat="server" /><span class="track"></span></span>
-                        </div>
-                        <div class="toggle-row">
-                            <div><div class="toggle-title">Status Update</div><div class="toggle-desc">Notify submitter when request status changes</div></div>
-                            <span class="toggle-switch"><asp:CheckBox ID="chkStatusUpdate" runat="server" /><span class="track"></span></span>
-                        </div>
-                        <div class="toggle-row">
-                            <div><div class="toggle-title">Critical Priority Alert</div><div class="toggle-desc">Immediate notification for critical priority requests</div></div>
-                            <span class="toggle-switch"><asp:CheckBox ID="chkCriticalAlerts" runat="server" /><span class="track"></span></span>
-                        </div>
-                        <div class="toggle-row">
-                            <div><div class="toggle-title">Weekly Summary Digest</div><div class="toggle-desc">Summary of all requests sent every Monday morning</div></div>
-                            <span class="toggle-switch"><asp:CheckBox ID="chkWeeklyDigest" runat="server" /><span class="track"></span></span>
-                        </div>
-                        <div class="toggle-row">
-                            <div><div class="toggle-title">SLA Breach Warning</div><div class="toggle-desc">Alert when a request is approaching or has breached SLA</div></div>
-                            <span class="toggle-switch"><asp:CheckBox ID="chkSlaBreach" runat="server" /><span class="track"></span></span>
-                        </div>
-                        <div class="toggle-row">
-                            <div><div class="toggle-title">Overdue Task Reminder</div><div class="toggle-desc">Remind technician of overdue assigned tasks daily</div></div>
-                            <span class="toggle-switch"><asp:CheckBox ID="chkOverdueReminder" runat="server" /><span class="track"></span></span>
-                        </div>
-                    </div>
-
-                    <div class="gg-card" style="margin-bottom:16px;">
-                        <h3 style="margin-top:0;">Email Template Settings</h3>
-                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
-                            <div class="gg-form-group"><label>Sender Name</label><asp:TextBox ID="txtSenderName" runat="server" CssClass="gg-input" /></div>
-                            <div class="gg-form-group">
-                                <label>Sender Email</label>
-                                <asp:TextBox ID="txtSenderEmail" runat="server" CssClass="gg-input" TextMode="Email" />
-                                <asp:RegularExpressionValidator ID="revSenderEmail" runat="server" ControlToValidate="txtSenderEmail" CssClass="field-error" Display="Dynamic"
-                                    ErrorMessage="Enter a valid email address." ValidationExpression="^[^@\s]+@[^@\s]+\.[^@\s]+$" ValidationGroup="NotifyGroup" />
-                            </div>
-                            <div class="gg-form-group" style="grid-column:1 / -1;"><label>Email Footer Text</label><asp:TextBox ID="txtEmailFooter" runat="server" CssClass="gg-input" /></div>
-                        </div>
-                    </div>
-
-                    <div style="text-align:right;">
-                        <asp:Button ID="btnSaveNotifications" runat="server" Text="Save Notification Settings" CssClass="btn btn-primary" ValidationGroup="NotifyGroup" OnClick="btnSaveNotifications_Click" />
                     </div>
                 </asp:View>
 

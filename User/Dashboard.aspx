@@ -10,10 +10,10 @@
     </div>
 
     <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:24px;">
-        <div class="gg-stat-card"><div class="stat-icon" style="background:var(--violet-50); color:var(--violet-600);">&#128203;</div><div class="stat-value"><asp:Literal ID="litTotal" runat="server" /></div><div class="stat-label">Total Requests</div></div>
-        <div class="gg-stat-card"><div class="stat-icon" style="background:var(--amber-50); color:var(--amber-600);">&#8987;</div><div class="stat-value"><asp:Literal ID="litPending" runat="server" /></div><div class="stat-label">Pending</div></div>
-        <div class="gg-stat-card"><div class="stat-icon" style="background:var(--blue-50); color:var(--blue-600);">&#128295;</div><div class="stat-value"><asp:Literal ID="litInProgress" runat="server" /></div><div class="stat-label">In Progress</div></div>
-        <div class="gg-stat-card"><div class="stat-icon" style="background:var(--green-50); color:var(--green-600);">&#9989;</div><div class="stat-value"><asp:Literal ID="litCompleted" runat="server" /></div><div class="stat-label">Completed</div></div>
+        <div class="gg-stat-card"><div class="stat-value"><asp:Literal ID="litTotal" runat="server" /></div><div class="stat-label">Total Requests</div></div>
+        <div class="gg-stat-card"><div class="stat-value"><asp:Literal ID="litPending" runat="server" /></div><div class="stat-label">Pending</div></div>
+        <div class="gg-stat-card"><div class="stat-value"><asp:Literal ID="litInProgress" runat="server" /></div><div class="stat-label">In Progress</div></div>
+        <div class="gg-stat-card"><div class="stat-value"><asp:Literal ID="litCompleted" runat="server" /></div><div class="stat-label">Completed</div></div>
     </div>
 
     <div class="gg-card">

@@ -14,7 +14,7 @@ public partial class Technician_Requests : System.Web.UI.Page
 
     private void BindGrid()
     {
-        var list = _requestBll.GetAll(txtSearch.Text.Trim(), ddlStatus.SelectedValue, "All", null, null);
+        var list = _requestBll.GetAll(txtSearch.Text.Trim(), ddlStatus.SelectedValue, "All", SessionHelper.CurrentUserId, null);
         rptRequests.DataSource = list;
         rptRequests.DataBind();
         lblEmpty.Visible = list.Count == 0;

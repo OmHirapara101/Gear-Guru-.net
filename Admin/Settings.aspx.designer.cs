@@ -4,8 +4,6 @@ public partial class Admin_Settings
 
     protected global::System.Web.UI.WebControls.LinkButton tabGeneral;
 
-    protected global::System.Web.UI.WebControls.LinkButton tabNotifications;
-
     protected global::System.Web.UI.WebControls.LinkButton tabUserMgmt;
 
     protected global::System.Web.UI.WebControls.LinkButton tabSecurity;
@@ -49,32 +47,6 @@ public partial class Admin_Settings
     protected global::System.Web.UI.WebControls.TextBox txtSlaLow;
 
     protected global::System.Web.UI.WebControls.Button btnSaveGeneral;
-
-    protected global::System.Web.UI.WebControls.View viewNotifications;
-
-    protected global::System.Web.UI.WebControls.CheckBox chkNewRequest;
-
-    protected global::System.Web.UI.WebControls.CheckBox chkTechAssignment;
-
-    protected global::System.Web.UI.WebControls.CheckBox chkStatusUpdate;
-
-    protected global::System.Web.UI.WebControls.CheckBox chkCriticalAlerts;
-
-    protected global::System.Web.UI.WebControls.CheckBox chkWeeklyDigest;
-
-    protected global::System.Web.UI.WebControls.CheckBox chkSlaBreach;
-
-    protected global::System.Web.UI.WebControls.CheckBox chkOverdueReminder;
-
-    protected global::System.Web.UI.WebControls.TextBox txtSenderName;
-
-    protected global::System.Web.UI.WebControls.TextBox txtSenderEmail;
-
-    protected global::System.Web.UI.WebControls.RegularExpressionValidator revSenderEmail;
-
-    protected global::System.Web.UI.WebControls.TextBox txtEmailFooter;
-
-    protected global::System.Web.UI.WebControls.Button btnSaveNotifications;
 
     protected global::System.Web.UI.WebControls.View viewUserMgmt;
 

@@ -2,8 +2,6 @@ public partial class Admin_Reports
 {
     protected global::System.Web.UI.WebControls.Content Content1;
 
-    protected global::System.Web.UI.WebControls.Content Content2;
-
     protected global::System.Web.UI.WebControls.DropDownList ddlReportType;
 
     protected global::System.Web.UI.WebControls.TextBox txtFromDate;
